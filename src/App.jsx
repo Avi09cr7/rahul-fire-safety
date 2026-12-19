@@ -149,6 +149,7 @@ function Header() {
 const slides = [
   {
     image: "engineer",
+    widths: [1860, 3200],
     label: "Fire protection consultants & engineers",
     title: "Fire protection.",
     accent: "Built on trust.",
@@ -158,6 +159,7 @@ const slides = [
   },
   {
     image: "installation",
+    widths: [1249, 2400],
     label: "Installation & commissioning",
     title: "From drawings",
     accent: "to handover.",
@@ -167,6 +169,7 @@ const slides = [
   },
   {
     image: "equipment",
+    widths: [1376, 2560],
     label: "Equipment supply",
     title: "Equipment.",
     accent: "Supplied direct.",
@@ -192,6 +195,12 @@ function Hero() {
         key={slide.image}
         className={"hero-photo " + slide.image}
         src={"/assets/" + slide.image + ".webp"}
+        srcSet={`/assets/${slide.image}.webp ${slide.widths[0]}w, /assets/${slide.image}-large.webp ${slide.widths[1]}w`}
+        sizes={
+          slide.image === "engineer"
+            ? "(max-width: 600px) 930px, (max-width: 1000px) 1480px, 100vw"
+            : "(max-width: 600px) 765px, (max-width: 1000px) 1210px, 83vw"
+        }
         fetchPriority="high"
         alt=""
       />
@@ -285,6 +294,8 @@ function About() {
         <div className="about-image">
           <img
             src="/assets/about-team.webp"
+            srcSet="/assets/about-team.webp 1264w, /assets/about-team-large.webp 1920w"
+            sizes="(max-width: 760px) 94vw, (max-width: 1200px) 800px, 49vw"
             loading="lazy"
             alt="Illustration of two engineers checking a fire control panel against site plans"
           />

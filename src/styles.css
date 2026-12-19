@@ -764,7 +764,7 @@ details > div {
   font-size: 13px;
   color: #b6bbc2;
 }
-.credit:hover {
+a.credit:hover {
   text-decoration: underline;
 }
 @media (min-width: 761px) {
@@ -795,6 +795,7 @@ dialog::backdrop {
   animation: rise 0.3s;
 }
 .project-dialog .dismiss {
+  z-index: 1;
   position: absolute;
   right: 18px;
   top: 18px;
@@ -803,6 +804,29 @@ dialog::backdrop {
 .project-dialog .dismiss:hover {
   background: var(--ink);
   color: white;
+}
+.project-media {
+  position: relative;
+  background: var(--ink);
+}
+.project-image.original {
+  object-fit: contain;
+  padding-bottom: 54px;
+}
+.photo-switch {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #111e;
+  color: white;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.photo-switch:hover {
+  background: white;
+  color: var(--ink);
 }
 .project-image {
   width: 100%;
@@ -909,9 +933,14 @@ dialog::backdrop {
   height: clamp(116px, 9.5vw, 182px);
 }
 #directory img {
-  width: 64%;
+  width: min(69%, 188px);
   height: clamp(54px, 4.9vw, 85px);
   object-fit: contain;
+}
+#directory img[alt="Trends"],
+#directory img[alt="Bajaj Sugar"],
+#directory img[alt="Central Pulp & Paper Research Institute"] {
+  max-width: 142px;
 }
 .credentials,
 .credentials span,
@@ -1424,6 +1453,9 @@ textarea {
   }
   #directory {
     grid-template-columns: repeat(2, 1fr);
+  }
+  #directory div:last-child:nth-child(odd) {
+    grid-column: 1/-1;
   }
   #directory div {
     height: 92px;

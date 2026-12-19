@@ -1,93 +1,87 @@
 import { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, ArrowLeft, ArrowRight, MapPin, X } from "lucide-react";
 
-// The filename-to-city mapping in the original repository is incorrect.
-// The photograph and location pairs below follow the brochure (page 6).
 const projects = [
-  [
-    "Ethanol plant",
-    "Bathinda",
-    "Punjab",
-    "haldirams-plant-noida-up",
-    "Ethanol plants",
-  ],
-  [
-    "Paper mill",
-    "Saharanpur",
-    "Uttar Pradesh",
-    "paper-mill-saharanpur-up",
-    "Manufacturing",
-  ],
-  [
-    "Shopping mall",
-    "Ghaziabad",
-    "Uttar Pradesh",
-    "mall-ghaziabad-up",
-    "Buildings",
-  ],
-  [
-    "Distillery",
-    "Raipur",
-    "Chhattisgarh",
-    "distillery-jabalpur-mp",
-    "Distilleries",
-  ],
-  [
-    "Haldiram’s plant",
-    "Noida",
-    "Uttar Pradesh",
-    "distillery-raipur-chhattisgarh",
-    "Manufacturing",
-  ],
-  [
-    "Residential apartments",
-    "Greater Noida",
-    "Uttar Pradesh",
-    "residential-apartment-greater-noida-up",
-    "Buildings",
-  ],
-  [
-    "Distillery",
-    "Jabalpur",
-    "Madhya Pradesh",
-    "distillery-bareilly-up",
-    "Distilleries",
-  ],
-  [
-    "Ethanol plant",
-    "Malda",
-    "West Bengal",
-    "distillery-mau-up",
-    "Ethanol plants",
-  ],
-  [
-    "Distillery",
-    "Sangrur",
-    "Punjab",
-    "distillery-sangrur-punjab",
-    "Distilleries",
-  ],
-  [
-    "Distillery",
-    "Mau",
-    "Uttar Pradesh",
-    "ethanol-plant-malda-west-bengal",
-    "Distilleries",
-  ],
-  [
-    "Distillery",
-    "Bareilly",
-    "Uttar Pradesh",
-    "ethanol-plant-bhatinda-punjab",
-    "Distilleries",
-  ],
-].map(([title, city, state, image, sector]) => ({
-  title,
-  city,
-  state,
-  src: "/assets/projects/" + image + ".jpg",
-  sector,
-}));
+  {
+    title: "Ethanol plant",
+    city: "Bathinda",
+    state: "Punjab",
+    sector: "Ethanol plants",
+    photo: "bathinda",
+    enhanced: true,
+  },
+  {
+    title: "Paper mill",
+    city: "Saharanpur",
+    state: "Uttar Pradesh",
+    sector: "Manufacturing",
+    photo: "saharanpur",
+  },
+  {
+    title: "Shopping mall",
+    city: "Ghaziabad",
+    state: "Uttar Pradesh",
+    sector: "Buildings",
+    photo: "ghaziabad",
+  },
+  {
+    title: "Distillery",
+    city: "Raipur",
+    state: "Chhattisgarh",
+    sector: "Distilleries",
+    photo: "raipur",
+  },
+  {
+    title: "Haldiram’s plant",
+    city: "Noida",
+    state: "Uttar Pradesh",
+    sector: "Manufacturing",
+    photo: "noida",
+  },
+  {
+    title: "Residential apartments",
+    city: "Greater Noida",
+    state: "Uttar Pradesh",
+    sector: "Buildings",
+    photo: "greater-noida",
+  },
+  {
+    title: "Distillery",
+    city: "Jabalpur",
+    state: "Madhya Pradesh",
+    sector: "Distilleries",
+    photo: "jabalpur",
+  },
+  {
+    title: "Ethanol plant",
+    city: "Malda",
+    state: "West Bengal",
+    sector: "Ethanol plants",
+    photo: "malda",
+    enhanced: true,
+  },
+  {
+    title: "Distillery",
+    city: "Sangrur",
+    state: "Punjab",
+    sector: "Distilleries",
+    photo: "sangrur",
+  },
+  {
+    title: "Distillery",
+    city: "Mau",
+    state: "Uttar Pradesh",
+    sector: "Distilleries",
+    photo: "mau",
+  },
+  {
+    title: "Distillery",
+    city: "Bareilly",
+    state: "Uttar Pradesh",
+    sector: "Distilleries",
+    photo: "bareilly",
+  },
+];
 const filters = [
   "Featured",
   "All projects",
@@ -133,6 +127,42 @@ function Location({ project }) {
     </span>
   );
 }
+function ProjectPhoto({ project, detail = false }) {
+  const [original, showOriginal] = useState(false);
+  const path = "/assets/projects/" + project.photo;
+  if (!detail)
+    return (
+      <img
+        src={path + ".webp"}
+        srcSet={path + ".webp 1x, " + path + "-large.webp 2x"}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  return (
+    <div className="project-media">
+      <img
+        className={"project-image" + (original ? " original" : "")}
+        alt={
+          project.title +
+          " in " +
+          project.city +
+          (project.enhanced && !original ? " (AI-enhanced)" : "")
+        }
+        src={path + (original ? "-original.jpg" : "-large.webp")}
+      />
+      {project.enhanced && (
+        <button
+          className="photo-switch"
+          onClick={() => showOriginal(!original)}
+        >
+          {original ? "View AI enhancement" : "AI-enhanced · View original"}
+        </button>
+      )}
+    </div>
+  );
+}
 function ProjectDetails({ items, start, close, request }) {
   const dialog = useRef(null);
   const [index, select] = useState(start);
@@ -168,12 +198,7 @@ function ProjectDetails({ items, start, close, request }) {
           <X />
         </button>
         <div aria-live="polite">
-          <img
-            key={project.src}
-            className="project-image"
-            alt={project.title + " in " + project.city}
-            src={project.src}
-          />
+          <ProjectPhoto key={project.photo} project={project} detail />
           <div className="project-story">
             <Location project={project} />
             <h3 id="project-title">{project.title}</h3>
@@ -260,7 +285,7 @@ export default function Projects({ request }) {
               onClick={() => select(i)}
               aria-haspopup="dialog"
             >
-              <img src={p.src} alt="" loading="lazy" />
+              <ProjectPhoto project={p} />
               <span className="round">
                 <ArrowUpRight />
               </span>
@@ -272,6 +297,12 @@ export default function Projects({ request }) {
           ))}
         </div>
         <div className="project-foot">
+          {visible.some((p) => p.enhanced) && (
+            <span className="credit">
+              Ethanol plant photos are AI-enhanced. Open a project to see the
+              original.
+            </span>
+          )}
           {visible.some((p) => p.title === "Shopping mall") && (
             <a
               className="credit"

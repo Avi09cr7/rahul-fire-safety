@@ -2,6 +2,14 @@
 
 This revision supersedes the layouts described below. Run `npm ci`, then `npm run dev` to work locally or `npm run build` to produce the static site in `dist`. The portfolio has no checkout or product prices. The shop is a separate project for shop.rahulfiresafety.com.
 
+## High-density artwork
+
+- The homepage uses responsive WebP sources. The 3,200 px engineer banner, 2,400 px riser, 2,560 px equipment and 1,920 px team image are resampled versions of the original art. Keep the engineer preload in `index.html` in sync with the image sizes in `src/App.jsx`.
+- The gallery loads a standard or high-density WebP by city name. The dialog uses the larger file. The paper mill and Sangrur originals are 1,920 × 800 and 1,536 × 2,048 respectively, extracted from the brochure. Some other photographs needed resizing for high-density displays. Upsampling cannot reveal missing photographic detail.
+- The brochure contains only 320 × 300 px images of Bathinda and Malda. The larger versions use generative enhancement and contain reconstructed details. Both dialogs include a switch to the unchanged source photograph. Replace them with camera originals when available, then remove the corresponding `enhanced` flags and disclosure when no longer applicable.
+- The [Shipra Mall photograph](https://commons.wikimedia.org/wiki/File:Shipra_Mall,_Ghaziabad.jpg) by Андрей Коваль is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The web versions use the 3,013 × 1,883 source, resized, encoded as WebP and cropped by the layout.
+- The client directory uses 16 new exports of the artwork on brochure page 7 and four brand assets from [Vapco Engineers](https://www.vapcoengineers.com/wp-content/uploads/2024/08/logof.svg), [Mount Litera Zee School](https://cdn.zeelearn.com/zeecms/mlzsWeb-assets/img/MLZS/MLZS.svg), [Uttam Energy](https://www.uttamenergy.com/uttamenergy-logo-primary.png) and [Indian Herbs](https://cdn.shopify.com/s/files/1/0782/2118/1216/files/IH_LOGO_1.jpg). They are served locally. The equipment viewer renders up to two device pixels per CSS pixel.
+
 ## Updating the site
 
 - Edit services, the equipment range, headlines and company figures in `src/App.jsx`. The business numbers and client directory are in `src/company.js`. Keep the structured contact data in `index.html` in sync.
