@@ -30,6 +30,7 @@ const projects = [
     state: "Chhattisgarh",
     sector: "Distilleries",
     photo: "raipur",
+    enhanced: true,
   },
   {
     title: "Haldiram’s plant",
@@ -44,6 +45,7 @@ const projects = [
     state: "Uttar Pradesh",
     sector: "Buildings",
     photo: "greater-noida",
+    enhanced: true,
   },
   {
     title: "Distillery",
@@ -130,11 +132,14 @@ function Location({ project }) {
 function ProjectPhoto({ project, detail = false }) {
   const [original, showOriginal] = useState(false);
   const path = "/assets/projects/" + project.photo;
+  const revision = project.enhanced ? "?v=2" : "";
+  const thumbnail = path + ".webp" + revision;
+  const large = path + "-large.webp" + revision;
   if (!detail)
     return (
       <img
-        src={path + ".webp"}
-        srcSet={path + ".webp 1x, " + path + "-large.webp 2x"}
+        src={thumbnail}
+        srcSet={`${thumbnail} 1x, ${large} 2x`}
         alt=""
         loading="lazy"
         decoding="async"
@@ -150,7 +155,8 @@ function ProjectPhoto({ project, detail = false }) {
           project.city +
           (project.enhanced && !original ? " (AI-enhanced)" : "")
         }
-        src={path + (original ? "-original.jpg" : "-large.webp")}
+        src={original ? path + "-original.jpg" : large}
+        fetchPriority="high"
       />
       {project.enhanced && (
         <button
@@ -240,12 +246,25 @@ function ProjectDetails({ items, start, close, request }) {
 export default function Projects({ request }) {
   const [filter, choose] = useState(filters[0]);
 
-  const [selected, select] = useState(null);
+  const [selected, select] = useState(() => {
+    const city = new URLSearchParams(window.location.search).get("project");
+    const index = projects.findIndex((p) => p.photo === city);
+    return index < 0 ? null : index;
+  });
+  // Consume a direct link once so navigating away doesn't reopen the dialog.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selected === null || !url.searchParams.has("project")) return;
+    url.searchParams.delete("project");
+    window.history.replaceState(window.history.state, "", url);
+    document.getElementById("work").scrollIntoView({ behavior: "instant" });
+  }, [selected]);
   const items =
     filter === "Featured" || filter === "All projects"
       ? projects
       : projects.filter((p) => p.sector === filter);
   const visible = filter === "Featured" ? items.slice(0, 3) : items;
+  const enhancedCities = visible.filter((p) => p.enhanced).map((p) => p.city);
   return (
     <section className="section projects" id="work">
       <div className="container">
@@ -297,10 +316,10 @@ export default function Projects({ request }) {
           ))}
         </div>
         <div className="project-foot">
-          {visible.some((p) => p.enhanced) && (
+          {enhancedCities.length > 0 && (
             <span className="credit">
-              Ethanol plant photos are AI-enhanced. Open a project to see the
-              original.
+              AI-enhanced imagery for {new Intl.ListFormat("en-IN").format(enhancedCities)}.
+              Open a project to view the original.
             </span>
           )}
           {visible.some((p) => p.title === "Shopping mall") && (
