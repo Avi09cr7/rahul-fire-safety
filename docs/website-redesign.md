@@ -1,3 +1,19 @@
+# Company portfolio at rahulfiresafety.com
+
+This revision supersedes the layouts described below. Run `npm ci`, then `npm run dev` to work locally or `npm run build` to produce the static site in `dist`. The portfolio has no checkout or product prices. The shop is a separate project for shop.rahulfiresafety.com.
+
+## Updating the site
+
+- Edit services, the equipment range, headlines and company figures in `src/App.jsx`. The business numbers and client directory are in `src/company.js`. Keep the structured contact data in `index.html` in sync.
+- The downloadable company profile is `public/rahul-fire-safety.pdf`. The rate list informed the equipment descriptions and stays outside the public site.
+- The 11 sites in `src/components/Projects.jsx` follow the photographs and captions on page 6 of the supplied brochure. Several source image filenames refer to different cities. Use the brochure for the photo mapping. The first three records are featured. Keep the sector considerations distinct from the actual contract scope unless project documentation confirms the installation details.
+- The main banner is an AI-generated brand illustration. The riser image comes from page 4 of the brochure. The other equipment and team images are illustrative assets from the original repository. DM Sans is served locally and its licence is in `public/fonts`.
+- The founding year and company totals come from the previous website. Confirm that the 5,000+ projects and 19+ cities figures and registration status are current before publishing.
+- Enquiries use a WhatsApp handoff with a tab-local session draft and a copy fallback. Users send the message themselves. Test with intercepted navigation to avoid sending real data.
+- The equipment viewer loads the existing 3D module as the section approaches the viewport. Devices without WebGL 2 keep the interactive selector with SVG illustrations.
+
+---
+
 # Contact journey and readability — 20 September 2026
 
 This revision replaces the email-app fallback described in earlier sections.

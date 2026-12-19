@@ -169,6 +169,26 @@ export default function EquipmentShowcase() {
     [dragging, setDragging] = useState(false),
     [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const showcase = useRef(null);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // Keep the SVG viewer on devices where WebGL 2 is disabled.
+          const context = document.createElement("canvas").getContext("webgl2");
+          if (context) {
+            context.getExtension("WEBGL_lose_context")?.loseContext();
+            setVisible(true);
+          }
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(showcase.current);
+    return () => observer.disconnect();
+  }, []);
   const onReady = useCallback(() => setReady(true), []),
     onFailure = useCallback(() => {
       setFailed(true);
@@ -236,12 +256,13 @@ export default function EquipmentShowcase() {
   };
   return (
     <div
+      ref={showcase}
       className="equipment-showcase"
       aria-label="Explore fire safety equipment"
     >
-      <div className="equipment-backdrop" aria-hidden="true">
-        <span>READY.</span>
-      </div>
+      {ready && !failed && (
+        <span className="drag-caption">360° / Drag to rotate</span>
+      )}
       <div
         className="equipment-stage"
         role="group"
@@ -253,7 +274,7 @@ export default function EquipmentShowcase() {
             className="equipment-fallback"
           />
         )}
-        {!failed && (
+        {visible && !failed && (
           <SceneBoundary onFailure={onFailure}>
             <Suspense fallback={null}>
               <Stage
@@ -302,7 +323,6 @@ export default function EquipmentShowcase() {
                 resetRotation();
               }}
             >
-              <span>0{i + 1}</span>
               {name}
             </button>
           ))}
