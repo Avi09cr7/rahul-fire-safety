@@ -712,6 +712,9 @@ details > div {
   padding: clamp(20px, 2vw, 38px);
   animation: rise 0.38s;
 }
+.project picture {
+  display: contents;
+}
 .project img {
   transition: transform 0.65s;
   filter: saturate(0.8);
@@ -804,29 +807,6 @@ dialog::backdrop {
 .project-dialog .dismiss:hover {
   background: var(--ink);
   color: white;
-}
-.project-media {
-  position: relative;
-  background: var(--ink);
-}
-.project-image.original {
-  object-fit: contain;
-  padding-bottom: 54px;
-}
-.photo-switch {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: #111e;
-  color: white;
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-size: 14px;
-  font-weight: 550;
-}
-.photo-switch:hover {
-  background: white;
-  color: var(--ink);
 }
 .project-image {
   width: 100%;
@@ -937,8 +917,10 @@ dialog::backdrop {
   height: clamp(54px, 4.9vw, 85px);
   object-fit: contain;
 }
+#directory img[alt="Bajaj Sugar"] {
+  max-width: 132px;
+}
 #directory img[alt="Trends"],
-#directory img[alt="Bajaj Sugar"],
 #directory img[alt="Central Pulp & Paper Research Institute"] {
   max-width: 142px;
 }

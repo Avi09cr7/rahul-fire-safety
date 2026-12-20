@@ -38,6 +38,7 @@ const projects = [
     state: "Uttar Pradesh",
     sector: "Manufacturing",
     photo: "noida",
+    enhanced: true,
   },
   {
     title: "Residential apartments",
@@ -53,6 +54,7 @@ const projects = [
     state: "Madhya Pradesh",
     sector: "Distilleries",
     photo: "jabalpur",
+    enhanced: true,
   },
   {
     title: "Ethanol plant",
@@ -75,6 +77,7 @@ const projects = [
     state: "Uttar Pradesh",
     sector: "Distilleries",
     photo: "mau",
+    enhanced: true,
   },
   {
     title: "Distillery",
@@ -82,6 +85,7 @@ const projects = [
     state: "Uttar Pradesh",
     sector: "Distilleries",
     photo: "bareilly",
+    illustrative: true,
   },
 ];
 const filters = [
@@ -130,43 +134,36 @@ function Location({ project }) {
   );
 }
 function ProjectPhoto({ project, detail = false }) {
-  const [original, showOriginal] = useState(false);
   const path = "/assets/projects/" + project.photo;
-  const revision = project.enhanced ? "?v=2" : "";
-  const thumbnail = path + ".webp" + revision;
-  const large = path + "-large.webp" + revision;
+  const thumbnail = path + ".webp?v=3";
+  const large = path + "-large.webp?v=3";
   if (!detail)
     return (
-      <img
-        src={thumbnail}
-        srcSet={`${thumbnail} 1x, ${large} 2x`}
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source media="(min-width: 1440px)" srcSet={large} />
+        <img
+          src={thumbnail}
+          srcSet={`${thumbnail} 1x, ${large} 2x`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
     );
   return (
-    <div className="project-media">
-      <img
-        className={"project-image" + (original ? " original" : "")}
-        alt={
-          project.title +
-          " in " +
-          project.city +
-          (project.enhanced && !original ? " (AI-enhanced)" : "")
-        }
-        src={original ? path + "-original.jpg" : large}
-        fetchPriority="high"
-      />
-      {project.enhanced && (
-        <button
-          className="photo-switch"
-          onClick={() => showOriginal(!original)}
-        >
-          {original ? "View AI enhancement" : "AI-enhanced · View original"}
-        </button>
-      )}
-    </div>
+    <img
+      className="project-image"
+      alt={
+        project.illustrative
+          ? "Illustrative view of an industrial facility"
+          : project.title +
+            " in " +
+            project.city +
+            (project.enhanced ? " (AI-enhanced)" : "")
+      }
+      src={large}
+      fetchPriority="high"
+    />
   );
 }
 function ProjectDetails({ items, start, close, request }) {
@@ -208,6 +205,7 @@ function ProjectDetails({ items, start, close, request }) {
           <div className="project-story">
             <Location project={project} />
             <h3 id="project-title">{project.title}</h3>
+            {project.illustrative && <small>Photo for illustration only.</small>}
             <h4>Fire safety considerations for this sector</h4>
             <p>{description}</p>
             <a
@@ -264,7 +262,6 @@ export default function Projects({ request }) {
       ? projects
       : projects.filter((p) => p.sector === filter);
   const visible = filter === "Featured" ? items.slice(0, 3) : items;
-  const enhancedCities = visible.filter((p) => p.enhanced).map((p) => p.city);
   return (
     <section className="section projects" id="work">
       <div className="container">
@@ -316,10 +313,10 @@ export default function Projects({ request }) {
           ))}
         </div>
         <div className="project-foot">
-          {enhancedCities.length > 0 && (
+          {visible.some((p) => p.enhanced) && (
             <span className="credit">
-              AI-enhanced imagery for {new Intl.ListFormat("en-IN").format(enhancedCities)}.
-              Open a project to view the original.
+              Some project photos have been enhanced with AI. Fine details may
+              differ from the originals.
             </span>
           )}
           {visible.some((p) => p.title === "Shopping mall") && (
